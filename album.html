@@ -9,43 +9,462 @@ nav{margin:auto;max-width:650px}nav button{font-size:16px;padding:9px 20px}nav b
 #modal{position:fixed;inset:0;z-index:10;background:#062921f7;overflow:auto;text-align:center;padding:18px 4%;touch-action:pan-y}#modal[hidden], [hidden]{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;max-width:1120px;margin:24px auto}.grid button{background:#fffaf0;color:var(--ink);border-radius:3px;padding:7px;line-height:2}.grid img{height:136px;object-fit:contain;width:100%;display:block;background:#ede5d3}.top{max-width:1120px;margin:auto}.top button{font-size:29px;width:46px;height:46px}.zoom img{max-width:100%;max-height:70vh;display:block;margin:10px auto 16px;box-shadow:0 4px 20px #0005}.zoom p{margin:6px 0 18px;font-size:15px}.zoom b{font-size:20px}.zoom button{margin:0 10px}.sprig{position:absolute;width:clamp(86px,14vw,169px);pointer-events:none;top:-35px;left:-32px;z-index:3;filter:drop-shadow(1px 3px 2px #45201642)}.sprig.right{left:auto;top:auto;bottom:-31px;right:-29px;transform:rotate(180deg)}body{overflow-x:hidden}.book:before{content:'';position:absolute;left:50%;top:-7px;z-index:4;width:19px;height:44px;background:linear-gradient(90deg,#842033,#b64642);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);transform:translateX(-50%)}.leaf{position:absolute;top:0;bottom:0;width:50%;z-index:2;backface-visibility:hidden;transform-style:preserve-3d;overflow:hidden}.leaf .page{height:100%}.leaf.next{right:0;transform-origin:left;animation:turn .56s ease-in-out forwards}.leaf.prev{left:0;transform-origin:right;animation:turnBack .56s ease-in-out forwards}@keyframes turn{to{transform:rotateY(-140deg)}}@keyframes turnBack{to{transform:rotateY(140deg)}}@keyframes fade{from{opacity:.35;transform:translateY(6px)}}
 @media(max-width:720px){header{padding:11px 0}.logo{font-size:13px;letter-spacing:1px}.brandname{display:none}.tools button{padding:5px 11px;font-size:13px;min-height:36px}.title{margin:19px 0}.meta{font-size:11px;letter-spacing:2px}.sub{font-size:12px}.spread{display:block}.page,.page:nth-child(2){border-radius:9px;padding:24px 6% 16px;min-height:330px}.page:after,.leaf{display:none}.book{margin:0 auto 30px;border-width:4px}.book:before{left:90%;width:14px;height:32px}.sprig{top:-23px;left:-13px;width:81px}.sprig.right{bottom:-21px;right:-12px}.head{font-size:12px}.desc{font-size:14px;min-height:0}.pageNo{padding-top:18px}figcaption{font-size:21px}.portrait img,figure.portrait img{max-height:46vh}.grid{grid-template-columns:1fr 1fr;gap:12px}.grid button{font-size:13px}.grid img{height:108px}nav button{padding:7px 15px;font-size:14px}#dots{display:none}.footer{font-size:13px}h1{letter-spacing:.04em}.zoom img{max-height:62vh}main{width:91%}.page{animation:fade .4s}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.leaf{display:none}}
-@media(min-width:721px) and (max-height:970px){header{padding:10px 0}.title{margin:12px 0}h1{font-size:35px}.page{padding-top:17px;padding-bottom:12px}.head{margin-bottom:14px}.book{margin-bottom:26px}.footer{margin-top:8px}figure img{max-height:35vh}.desc{min-height:2em}.pageNo{padding-top:10px}.sprig{width:117px}.sprig.right{right:-19px;bottom:-27px}} .page+.page .desc{max-width:90%}.sprig{pointer-events:none}#dots button{padding:4px} @media(max-width:850px){#dots button{padding:2px}}</style>
+@media(min-width:721px) and (max-height:970px){header{padding:10px 0}.title{margin:12px 0}h1{font-size:35px}.page{padding-top:17px;padding-bottom:12px}.head{margin-bottom:14px}.book{margin-bottom:26px}.footer{margin-top:8px}figure img{max-height:35vh}.desc{min-height:2em}.pageNo{padding-top:10px}.sprig{width:117px}.sprig.right{right:-19px;bottom:-27px}} .page+.page .desc{max-width:90%}.sprig{pointer-events:none}#dots button{padding:4px} @media(max-width:850px){#dots button{padding:2px}}
+/* The binding, mount and foil stay outside the original photograph. */
+body{min-height:100dvh;display:flex;flex-direction:column}
+header{flex:none}
+main{margin:0 auto}
+.tools{gap:8px}
+.tools button+button{margin:0}
+.footer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 18px}
+.footer .small{min-height:40px}
+#spread:focus{outline:none}
+#frontispiece{display:grid;place-items:center;flex:1 0 auto;position:relative;padding:16px 0 38px;touch-action:pan-y}
+#openBook{
+  --wine:#762034;--leaf:#f8e1a8;--edge:clamp(10px,1.43vw,18px);
+  display:block;position:relative;isolation:isolate;width:min(87vw,780px,calc((100vh - 242px)*1.31));
+  width:min(87vw,780px,calc((100dvh - 242px)*1.31));min-width:min(91vw,512px);
+  padding:var(--edge) var(--edge) var(--edge) calc(var(--edge)*2.12);
+  background:linear-gradient(105deg,#490e20 0%,#8a2c3a 9%,#922e3b 52%,#69172c);
+  border-radius:11px 17px 17px 11px;text-align:center;line-height:1.35;
+  box-shadow:inset 0 1px 2px #ffd79a96,inset -2px -2px 3px #370c19b0,
+             1px 2px #440c1c,1px 4px #d5af76,1px 5px #fff3d3,1px 7px #cba571,
+             1px 9px #f4daac,1px 11px #b99263,1px 14px #782336,1px 16px #481524,
+             0 28px 42px -5px #031a18b0,0 8px 18px #021d16aa;
+  container-type:inline-size;outline-offset:10px;-webkit-tap-highlight-color:transparent;
+}
+#openBook:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:-1;
+  background:repeating-linear-gradient(15deg,#ffeacb10 0 .7px,transparent 1px 3px),
+  repeating-linear-gradient(105deg,#1704121c 0 .8px,transparent 1px 3px)}
+#openBook:hover{filter:none}
+.binding{position:absolute;top:0;bottom:-16px;left:0;width:calc(var(--edge)*1.45);border-radius:11px 1px 1px 11px;
+  background:linear-gradient(90deg,#41101c,#aa4651 24%,#842a3b 56%,#581427 79%,#3b0d1d99 88%,#f796913b 98%,transparent);
+  box-shadow:inset 0 1px 2px #ffe2ae75,inset 0 -3px 4px #3c0c1a8f}
+.binding:after{content:"";position:absolute;inset:11% 1px;border-block:4px double #f1c781a6}
+.coverFrame{position:relative;display:grid;justify-items:center;align-items:center;
+  border:1px solid #e6ba71c4;outline:1px solid #f4d18c6b;outline-offset:-5px;
+  border-radius:3px 10px 10px 3px;color:var(--leaf);padding:clamp(16px,3.8cqw,27px) 5.3% clamp(18px,3.8cqw,27px);
+  gap:clamp(15px,3.6cqw,24px)}
+.coverFrame:before,.coverFrame:after{content:"✦";font:clamp(13px,3cqw,21px)/1 Georgia,serif;position:absolute;color:#efc990;right:9px;top:8px}
+.coverFrame:after{left:9px;bottom:8px;top:auto;right:auto}
+.coverType{display:flex;flex-direction:column;align-items:center;gap:clamp(5px,1.25cqw,9px);text-shadow:0 2px 2px #461220}
+.coverDate{display:flex;align-items:center;gap:14px;font:600 clamp(11px,2.1cqw,14px)/1.3 Georgia,serif;letter-spacing:.13em;color:#edca89;white-space:nowrap}
+.coverDate i{position:relative;height:1px;width:clamp(26px,8cqw,64px);background:linear-gradient(90deg,transparent,#e9c585)}
+.coverDate i:after{content:"";width:5px;height:5px;position:absolute;background:#edca89;right:0;top:-2px;transform:rotate(45deg)}
+.coverDate i:last-child{transform:rotate(180deg)}
+#coverTitle{font-size:clamp(34px,9.3cqw,55px);font-weight:700;line-height:1.25;letter-spacing:.22em;padding-left:.22em;color:#ffe8b1;
+  text-shadow:0 1px 0 #c49356,0 3px 6px #430f1f}
+#coverSchool{font:500 clamp(13px,2.7cqw,17px)/1.55 "Songti TC","Noto Serif CJK TC",serif;color:#ffedce;letter-spacing:.09em;text-wrap:balance}
+:lang(en) #coverTitle{font-size:clamp(22px,7.2cqw,47px);letter-spacing:.01em;padding:0;line-height:1.1;text-wrap:balance}
+:lang(en) #coverSchool{font-family:Georgia,serif;letter-spacing:.03em}
+.mount{display:block;width:100%;position:relative;background:#fff3dc;padding:clamp(4px,1cqw,8px);
+  box-shadow:0 0 0 1px #b38755,0 0 0 4px #65192a,0 0 0 5px #ddb17399,0 5px 15px #37091573}
+.mount img{display:block;width:100%;height:auto;object-fit:contain}
+.mount i{position:absolute;top:-2px;left:-2px;width:clamp(19px,5.15cqw,36px);aspect-ratio:1;
+  background:linear-gradient(135deg,#815121,#ffe5a7 27%,#c09052 38%,#fff0c1 45%,#966632 50%);
+  clip-path:polygon(0 0,100% 0,0 100%)}
+.mount i:nth-of-type(2){left:auto;right:-2px;transform:rotate(90deg)}
+.mount i:nth-of-type(3){left:auto;right:-2px;top:auto;bottom:-2px;transform:rotate(180deg)}
+.mount i:nth-of-type(4){top:auto;bottom:-2px;transform:rotate(270deg)}
+.openLine,.openLabel{display:flex;align-items:center;justify-content:center}
+.openLabel{gap:11px;min-height:44px;background:linear-gradient(#fff0cc,#f3d392);color:#641c2a;
+    border-radius:40px;box-shadow:0 2px 4px #38071575,0 0 0 1px #e3b373,inset 0 0 0 3px #fff3d34d;
+    font:650 clamp(15px,2.8cqw,17px)/1.5 system-ui,sans-serif;letter-spacing:.11em;padding:9px 22px;transition:box-shadow .3s ease,transform .3s ease}
+:lang(en) .openLabel{letter-spacing:.01em}
+.openLabel svg:last-child{transition:transform .28s}
+@media (hover:hover){#openBook:hover .openLabel{transform:translateY(-2px);box-shadow:0 4px 9px #38071580,0 0 0 1px #ebce89}#openBook:hover .openLabel svg:last-child{transform:translateX(3px)}}
+.coverSpray{position:absolute;width:clamp(58px,16cqw,110px);left:-3.2%;top:-4.6%;filter:drop-shadow(0 3px 3px #36101669);pointer-events:none}
+.coverSpray.lower{transform:rotate(180deg);left:auto;top:auto;right:-3%;bottom:-4%}
+@media(min-width:721px) and (max-height:850px){
+  #frontispiece{padding-block:14px 34px}
+  .coverFrame{padding-block:16px;gap:16px}
+  #coverTitle{font-size:clamp(32px,6.1cqw,44px)}
+  .coverType{gap:4px}#coverSchool{font-size:15px}
+  .openLabel{padding-block:7px;min-height:40px}
+}
+@media(max-width:720px){
+  #openBook{--edge:12px;width:min(92vw,535px);min-width:0}
+  .coverFrame{padding:clamp(24px,8cqw,36px) 6.7%;gap:clamp(22px,7.2cqw,32px)}
+  .coverType{gap:clamp(10px,3cqw,16px)}
+  #coverTitle{font-size:clamp(34px,12.6cqw,49px)}
+  #coverSchool{font-size:clamp(12px,4cqw,16px);letter-spacing:.04em}
+  :lang(en) #coverTitle{font-size:clamp(27px,9.7cqw,41px)}
+  :lang(en) #coverSchool{font-size:clamp(13px,4.2cqw,16px)}
+  .coverSpray{top:-3.6%;width:18cqw}.coverSpray.lower{bottom:-3.6%}
+  .coverDate{gap:10px}.coverDate i{width:7cqw}
+  .footer{gap:8px 12px}.footer .small{min-height:38px;padding:7px 13px;font-size:13px}
+}
+@media(max-width:720px) and (max-height:680px){
+  .coverFrame{gap:18px;padding-block:22px}
+  .coverType{gap:8px}.openLabel{font-size:14px;padding:8px 16px}
+  #openBook{width:min(92vw,calc(85dvh - 70px));min-width:min(92vw,300px)}
+}
+@media(max-width:350px){
+  #openBook{--edge:9px}
+  .coverFrame{padding-inline:6%}
+  #coverSchool{font-size:11.5px}
+  .coverSpray{width:15cqw}
+}
+@media (min-aspect-ratio:13/10) and (max-height:620px){
+  body.covered header{padding:6px 0}
+  body.covered .tools button{padding:4px 12px;min-height:33px;font-size:13px}
+  #frontispiece{padding:10px 0 25px}
+  #openBook{--edge:10px;width:min(93vw,880px,calc((100dvh - 122px)*3.76));min-width:min(94vw,480px)}
+  .coverFrame{padding:14px 4%;gap:8px 4%;grid-template-columns:52% 44%;grid-template-rows:1fr auto 1fr}
+  .mount{grid-area:1/1/4/2}.coverType{grid-area:2/2;gap:4px}.openLine{grid-area:3/2;align-self:start;margin-top:3px}
+  .coverSpray{display:none}.coverDate{font-size:11px;gap:6px}.coverDate i{width:3.6cqw}
+  #coverTitle{font-size:clamp(24px,5cqw,40px);letter-spacing:.14em}
+  :lang(en) #coverTitle{font-size:clamp(22px,4cqw,34px)}
+  #coverSchool,:lang(en) #coverSchool{font-size:clamp(11px,1.9cqw,15px);letter-spacing:0}
+  .openLabel{font-size:clamp(12px,1.9cqw,15px);gap:6px;min-height:35px;padding:5px 12px}
+  .openLabel svg{width:16px}
+}
+.grid h2{grid-column:1/-1;color:#ffe7b0;border-bottom:1px solid #e7c68855;text-align:left;font-size:clamp(18px,2.2vw,24px);padding-bottom:10px;margin:12px 0 2px;letter-spacing:.06em}
+.grid h2 span{font:14px Georgia,serif;letter-spacing:.12em}
+#modal .top{position:sticky;top:-18px;z-index:1;background:#092e26;padding:6px 10px 6px 14px;border-bottom:1px solid #e7c68855}
+#modal{overscroll-behavior:contain}
+@media(min-width:721px){#dots button{padding-inline:3px}nav{width:min(100%,670px)}}
+@media(max-width:720px){.grid button{line-height:1.55}.grid img{margin-bottom:5px}}
+@media(max-width:370px){nav button{padding-inline:10px;font-size:13px}#count{letter-spacing:1px;font-size:14px}}
+body, .openLabel{font-family:"PingFang TC","Noto Sans CJK TC","Helvetica Neue",Arial,sans-serif}
+.grid img{object-fit:contain}
+.zoom img{height:auto;width:auto}
+.page figure{--cap:42vh}
+.page figure.portrait{--cap:min(350px,41vh)}
+.page figure button{width:min(100%,calc(var(--ratio)*var(--cap) + 18px));margin-inline:auto}
+.page figure img{height:auto;max-height:none;width:100%}
+@media(min-width:721px) and (max-height:970px){
+  .page figure,.page figure.portrait{--cap:35vh}
+}
+@media(min-width:721px) and (max-height:830px){
+  body:not(.covered) header{padding:5px 0}
+  body:not(.covered) .tools button, .footer .small{min-height:36px;padding:5px 14px}
+  .title{margin:8px 0 12px}.title .meta{display:none}.title h1{font-size:29px;line-height:1.28;margin:0 0 3px}
+  .sub{font-size:13px}.book{margin-bottom:20px}
+  .page{padding-block:14px 10px}.head{margin-bottom:12px}
+  .page figure,.page figure.portrait{--cap:clamp(170px,calc(100dvh - 455px),36dvh)}
+  figcaption{font-size:clamp(17px,2vw,22px);margin-top:14px}
+  .desc{font-size:14px;line-height:1.6;margin-top:3px}
+  .pageNo{padding-top:7px}.footer{margin-top:4px}main{padding-bottom:10px}
+  #dots button{min-height:28px}.sprig{width:93px;left:-18px;top:-21px}
+}
+@media(max-width:720px){
+  .page figure,.page figure.portrait{--cap:clamp(155px,calc(100dvh - 536px),42dvh)}
+  .page,.page:nth-child(2){padding-block:19px 13px}
+  .title{margin:14px 0 16px}.pageNo{padding-top:11px}
+  figcaption{margin-top:17px}.head{margin-bottom:15px}
+  .book{margin-bottom:24px}.footer{margin-top:11px}
+}
+@media(max-width:720px) and (max-height:770px){
+  body:not(.covered) header{padding:6px 0}
+  .title{margin:9px 0 16px}.title .meta{display:none}.title h1{font-size:clamp(21px,6.3vw,26px);margin:0 0 3px}
+  .page,.page:nth-child(2){min-height:0;padding:16px 6% 12px}.head{margin-bottom:14px;letter-spacing:1px}
+  .page figure,.page figure.portrait{--cap:clamp(136px,calc(100dvh - 443px),40dvh)}
+  figcaption{margin-top:13px;font-size:19px}.desc{font-size:13.5px;line-height:1.55;margin-top:5px}
+  .pageNo{padding-top:7px}.book{margin-bottom:22px}.footer{margin-top:8px}main{padding-bottom:10px}
+}
+@media(max-height:325px) and (min-aspect-ratio:13/10){
+  #frontispiece{padding-block:5px 23px}
+  .coverFrame{grid-template-rows:1fr auto;gap:6px 4%;padding:10px 4%}
+  .coverType{grid-area:1/2;align-self:end}.openLine{grid-area:2/2;align-self:start;margin:0}
+  .mount{grid-area:1/1/3/2}.coverDate{font-size:10px}
+  :lang(en) #coverTitle{font-size:18px}
+  #coverSchool,:lang(en) #coverSchool{line-height:1.18}
+  .openLabel{min-height:31px;padding-block:4px}
+}
+@media (max-width:720px) and (max-height:600px){
+  .title .sub{display:none}.title{margin-block:5px 12px}
+  .page,.page:nth-child(2){padding-block:10px 7px}.head{margin-bottom:10px}
+  figcaption{font-size:17px;margin-top:8px}.desc{font-size:13px;margin-top:3px}.pageNo{padding-top:3px}
+  nav button{min-height:36px;padding:4px 11px}.footer{margin-top:6px}
+  .sprig{width:63px}.head{font-size:11.5px;letter-spacing:0}
+}
+@media (max-width:1024px) and (max-height:500px) and (orientation:landscape){
+  body:not(.covered) header{padding:4px 0}
+  body:not(.covered) .tools button{min-height:31px;padding:4px 13px;font-size:13px}
+  .title,#dots,.leaf,.page:after,.page .pageNo,.book:before,.book .sprig{display:none}
+  .book{margin:9px auto 18px;border-width:4px}
+  .spread{display:block}
+  .page{display:grid;grid-template-columns:52% 46%;grid-template-rows:auto auto 1fr;gap:0 2%;padding:10px 3%;min-height:0;border-radius:11px}
+  .page figure{display:contents}
+  .page figure button{--cap:clamp(117px,calc(100dvh - 173px),274px);grid-area:1/1/4/2;padding:6px;width:min(98%,calc(var(--ratio)*var(--cap) + 12px))}
+  .page figure button:before{height:14px;top:-5px}
+  .page .head,.page figcaption,.page .desc{grid-column:2}
+  .page .head{grid-row:1;letter-spacing:.02em;align-self:end;margin:0;font-size:12px}
+  .page figcaption{grid-row:2;font-size:clamp(15px,2.2vw,20px);line-height:1.35;margin-top:8px}
+  .page .desc{align-self:start;grid-row:3;font-size:clamp(12px,1.8vw,15px);line-height:1.5;margin:6px 0 0}
+  nav{width:88%}nav button{min-height:34px;padding:4px 12px;font-size:14px}
+  .footer{margin-top:10px}
+}
+.desc{text-wrap:balance}
+@media (min-width:540px) and (max-width:1024px) and (max-height:500px) and (orientation:landscape){
+  #reader{display:grid;grid-template-columns:1fr 1fr;column-gap:2%;align-items:center}
+  .book{grid-column:1/-1;width:100%}nav{width:100%}
+  .footer{margin:0;gap:8px}.footer .small{min-height:34px;padding:4px 10px}
+  .footer,.footer .small,nav button{font-size:clamp(12px,1.8vw,14px)}
+  .footer a{white-space:nowrap}#count{font-size:14px;letter-spacing:1px}
+}
+</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="twig"><path d="M5 61Q60 43 138 8" stroke="#ad874b" stroke-width="3" fill="none"/><path d="M12 58Q27 21 56 13Q46 48 12 58M54 42Q66 9 94 3Q84 31 54 42M93 25Q120 0 151 7Q117 26 93 25" fill="#418162"/><path d="M17 57Q45 53 71 77Q35 78 17 57M53 43Q87 30 113 53Q77 59 53 43M91 27Q119 13 145 33Q116 40 91 27" fill="#1d5e49"/><path d="M25 51L48 25M61 35L85 11M29 61L61 73M64 44L101 50M100 26L134 31" stroke="#a9b980" fill="none"/></g><g id="holly"><use href="#twig"/><use href="#twig" transform="translate(88 36) rotate(72) scale(.74)"/><circle cx="45" cy="54" r="13" fill="#922e34"/><circle cx="29" cy="68" r="12" fill="#bc4040"/><circle cx="52" cy="76" r="12" fill="#dc5644"/><path d="M38 52q1-6 7-6M22 66q1-6 7-6M46 74q1-6 7-6" fill="none" stroke="#ffb38b" stroke-width="3" stroke-linecap="round"/></g></defs></svg>
+<body class="covered">
 <header><div class="logo">✦ FATIMA <span class="brandname">　·　OPEN DAY 2026</span></div><div class="tools"><button id="gridBtn"></button><button id="lang"></button></div></header>
-<main><div class="title"><div class="meta">19　DEC　2026　 ✧　 MACAO</div><h1 id="title"></h1><div id="sub" class="sub"></div></div>
-<div class="book" id="book"><svg class="sprig" viewBox="0 0 155 150"><use href="#holly"/></svg><div id="spread" class="spread" aria-live="polite"></div><svg class="sprig right" viewBox="0 0 155 150"><use href="#holly"/></svg></div>
-<nav><button id="prev"></button><div><div id="count"></div><div id="dots"></div></div><button id="next"></button></nav>
-<div class="footer"><button class="small" id="play"></button>　<a href="https://jacobfulam.github.io/fatima-open-day-2026/" id="guide" target="_blank" rel="noopener"></a></div></main>
-<div id="modal" role="dialog" aria-modal="true" hidden><div class="flex top"><span id="label"></span><button id="closeBtn">×</button></div><div id="content"></div></div>
+<section id="frontispiece" aria-labelledby="coverTitle">
+  <button type="button" id="openBook" aria-labelledby="openText coverTitle" aria-describedby="coverSchool coverPhoto">
+    <span class="binding" aria-hidden="true"></span>
+    <span class="coverFrame">
+      <span class="coverType">
+        <span class="coverDate" aria-hidden="true"><i></i>19　DEC　2026<i></i></span>
+        <span class="serif" id="coverTitle">精彩回眸</span>
+        <span id="coverSchool">化地瑪聖母女子學校　開放日相簿</span>
+      </span>
+      <span class="mount">
+        <img id="coverPhoto" src="photos/cover-2026.webp" width="1536" height="902" alt="彩旗下的操場，師生和來賓聚首一堂" fetchpriority="high">
+        <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+      </span>
+      <span class="openLine">
+        <span class="openLabel">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>
+          <span id="openText">翻開相簿</span>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg>
+        </span>
+      </span>
+      <svg class="coverSpray" viewBox="0 0 155 150" aria-hidden="true"><use href="#holly"/></svg>
+      <svg class="coverSpray lower" viewBox="0 0 155 150" aria-hidden="true"><use href="#holly"/></svg>
+    </span>
+  </button>
+</section>
+
+<main id="reader" hidden><div class="title"><div class="meta">19　DEC　2026　 ✧　 MACAO</div><h1 id="title"></h1><div id="sub" class="sub"></div></div>
+<div class="book" id="book"><svg class="sprig" viewBox="0 0 155 150"><use href="#holly"/></svg><div id="spread" class="spread" aria-live="polite" tabindex="-1"></div><svg class="sprig right" viewBox="0 0 155 150"><use href="#holly"/></svg></div>
+<nav><button id="prev"></button><div><div id="count" aria-live="polite"></div><div id="dots"></div></div><button id="next"></button></nav>
+<div class="footer"><button id="toCover" class="small"></button><button class="small" id="play"></button><a href="https://jacobfulam.github.io/fatima-open-day-2026/" id="guide" target="_blank" rel="noopener"></a></div></main>
+<div id="modal" role="dialog" aria-labelledby="label" aria-modal="true" hidden><div class="flex top"><span id="label"></span><button id="closeBtn">×</button></div><div id="content"></div></div>
 <script>
-const data=[["校門外的邀請","An invitation at the gate","開放日海報已貼在街角，轉個彎就看得見。","Just around the corner, an Open Day poster greeted passers-by.","photos/v4-1.webp",false],["來來回回的身影","Across the courtyard","穿着紅衣和藍衣的伙伴，來回搬運佈置場地的物資。","In red and blue shirts, helpers carried supplies across the courtyard.","photos/v4-2.webp",false],["手牌搶先亮相","A first look at the signs","一人挑一塊，四個人剛好拼成一排。","Four people, four favourite signs, all lined up for the camera.","photos/v4-3.webp",false],["假如校園下起雪","If it snowed at Fatima","紅綠毛衣、聖誕帽，再添一場想像中的雪。","Red and green jumpers, Santa hats and a little imaginary snow.","photos/v4-4.webp",true],["猜猜是誰？","Who’s hiding here?","兩塊手牌舉得剛剛好，把兩張臉都遮住了。","Two signs held at just the right height to hide both faces.","photos/v4-5.webp",false],["藏不住的笑容","All smiles","手牌放低一點，終於看見兩張笑臉。","Down came the signs, and out came two broad smiles.","photos/v4-6.webp",false],["馬槽前的合照","By the Nativity scene","金星下的馬槽佈置好了，大家也走到鏡頭前。","With the manger in place beneath the golden star, the team gathered for a photo.","photos/v4-7.webp",false],["多謝老師","Thank you, teacher","「多謝老師，當年無放棄我。」讀着手牌，兩人相視而笑。","‘Thank you for never giving up on me.’ The two exchanged a smile.","photos/v4-8.webp",true],["隔着欄杆看綵排","Rehearsal from above","從樓上望下去，雨傘和雨衣聚在旗杆旁。","Seen from the balcony, umbrellas and raincoats clustered around the flagpoles.","photos/v4-9.webp",false],["在雨中踏步","Marching in the rain","雨點落在肩上，升旗隊員高舉旗幟，踏着同一步伐向前。","Rain fell on their shoulders as the flag bearers marched in step, flags held high.","photos/v4-10.webp",false],["操場上的倒影","Reflections on the court","藍色、粉紫色的雨衣，連同高舉的旗幟，都倒映在水裏。","Blue and lilac raincoats and the flags above them were mirrored in the puddles.","photos/v4-11.webp",false],["八個字，四張笑臉","Four smiles under the sign","「喜迎聖誕・相聚校園」掛好了。開放日前，先在這裏拍一張。","The Christmas greeting was up. Time to try out the photo spot before the gates opened.","photos/v4-12.webp",false],["開放日前一晚","The night before","雨水映着走廊的燈光。彩旗下的操場，靜靜等着明天。","The lights along the corridors shimmered on the wet court. Under the bunting, all was quiet.","photos/v4-13.webp",false],["從樓上望下去","A view from above","翌日，操場滿是人。直到散場，一滴雨也沒下。","Not a drop of rain fell throughout Open Day. The courtyard and corridors filled with people.","photos/v4-14.webp",false],["彩旗下的樂隊","The band gathers","樂手在操場一角就位，抬頭便見「PEACE WITH YOU」。","The musicians gathered beneath a banner bearing the words “Peace with you”.","photos/v4-15.webp",false],["走廊上的相遇","Along the corridor","身後是熱鬧的操場，眼前是大大小小的笑臉。","Smiles of all ages, with the busy courtyard just behind.","photos/v4-16.webp",false],["金色的號角","Brass in the sunlight","小號一字排開，指尖在活塞上起落。","Fingers danced over the valves of a gleaming line of trumpets.","photos/v4-17.webp",false],["弓弦之間","Bows and strings","琴架後，一把把琴弓朝着同一方向拉開。","Behind the music stands, the violinists drew their bows together.","photos/v4-18.webp",false],["操場上的樂隊","Live in the courtyard","從結他到電子琴，樂手和歌手在操場上排成一列。","Guitars, keyboard and voices came together across the courtyard.","photos/v4-19.webp",false],["一起唱的歌","Singing together","修女和同學並肩而站，唱到這一句，大家都笑了。","Sisters and pupils stood side by side, smiling as they sang.","photos/v4-20.webp",false],["譜架後的笑容","Behind the music stands","樂器暫時放下，整支樂隊一起望向鏡頭。","Instruments lowered, the band looked up for a photograph.","photos/v4-21.webp",false],["手稿與咪高峰","Scripts and microphones","手上還拿着講稿，大家已在校旗下排好隊，準備合照。","Scripts still in hand, the team lined up beside the school flag.","photos/v4-22.webp",false],["兩個場地，一次交接","The next act takes shape","這邊的柔道表演還未完，那邊已有人搬起長凳，準備下一場。","While the judo display was still in full swing, helpers were moving benches for the next act.","photos/v4-23.webp",false],["藍墊上的身影","On the blue mats","彩旗在頭頂飄，觀眾的目光都落在藍墊中央。","Bunting fluttered overhead as all eyes turned to the centre of the mat.","photos/v4-24.webp",false],["下一隊，準備好了","Waiting in the wings","遠處的表演仍在進行，近處的同學已排好隊，靜候上場。","At one end the show went on. At the other, the next group stood ready.","photos/v4-25.webp",true],["定格的一刻","Holding the pose","前排一字馬，後排展臂，一套武術動作在此刻定格。","Splits in front, arms outstretched behind. The whole group held the pose.","photos/v4-26.webp",false],["台下的觀眾","In the audience","燈光下，小朋友排好了隊。台下，一部部手機也舉起來了。","As the children lined up under the lights, phones rose above the audience.","photos/v4-27.webp",false],["靠近一點","A little closer","大家都向鏡頭靠近一點，剛好把笑臉收進同一張相裏。","Everyone leant in just far enough to fit those smiles into one frame.","photos/v4-28.webp",false],["小手搖一搖","A little shake","前排的小手握着紅色沙槌，後排的裙襬隨舞步轉動。","Red shakers in little hands and a swirl of skirts just behind.","photos/v4-29.webp",false],["小天使登場","Little angels","台上一排小光環，台下一雙雙手舉起了手機。","A row of halos on stage, a sea of phones held high below.","photos/v4-30.webp",false],["星光下的舞步","Dancing under the stars","銀色裙襬一轉，舞台中央的星星也亮了起來。","Silver skirts twirled in the light of a great star.","photos/v4-31.webp",false],["樹下坐一會","A seat beneath the tree","花圃旁的一排座位，剛好讓四個人並肩坐下。","The edge of the planter made a seat for four, shoulder to shoulder.","photos/v4-32.webp",true],["從看台望球場","From the sidelines","從高處看，兩邊球員的站位一清二楚。","From above, you could see both teams taking up their positions.","photos/v4-33.webp",false],["換個角度看比賽","At court level","走到球場邊，才看清球員屈膝、俯身，準備迎接下一球。","Down on the court, knees bent and players leaned forward, ready for the next ball.","photos/v4-34.webp",false],["師生籃球賽","Teachers take on pupils","球才剛傳出，紅藍兩隊已往籃底跑去。","As the ball changed hands, red and blue shirts raced towards the basket.","photos/v4-35.webp",false],["我負責閃耀！","My turn to shine!","「老師教我發光，我負責閃耀！」攤位前的手牌，說出了大家的心聲。","‘My teacher showed me how to glow. Now it’s my turn to shine!’","photos/v4-36.webp",false],["跟機械狗打招呼","Meet the robot dog","小朋友蹲下來，剛好跟機械狗一樣高。","The children crouched down to meet the robot dog at eye level.","photos/v4-37.webp",false],["準備起飛","Ready for take-off","小小的飛行器停在藍桌上，先向鏡頭豎起拇指。","A little drone on the blue table and a thumbs-up before take-off.","photos/v4-38.webp",false],["第一筆","The first brushstroke","老師輕輕扶着小手，筆尖在格子裏落下一點墨。","A teacher steadied a small hand as the brush left a dot of ink on the paper.","photos/v4-39.webp",false],["樓梯旁的合照","By the stairs","站回熟悉的樓梯旁，大家不約而同地比起了剪刀手。","By the familiar staircase, up went the V signs.","photos/v4-40.webp",false],["攤位前的小休","A pause at the stall","桌上排滿了小食，趁大家都在，拍張合照。","With snacks laid out across the table, there was time for a quick photo.","photos/v4-41.webp",false],["攤位後的好拍檔","Thumbs up at the stall","隔着一排保溫桶和小食，大家一同豎起拇指。","Behind the snacks and hot drinks, the team gave a cheerful thumbs up.","photos/v4-42.webp",false],["在隊伍中找到你","There you are","在人群裏彎下身，和身旁的孩子一起望向鏡頭。","A moment in the crowd to lean in beside a pupil and look towards the camera.","photos/v4-43.webp",true],["幸福就在化地瑪","Happiness at Fatima","五個笑容，一塊手牌，還有一排熟悉的天藍色外套。","Five smiles, one sign and a familiar row of sky-blue jackets.","photos/v4-44.webp",false],["聖誕樹旁留影","By the Christmas trees","在「喜迎聖誕・相聚校園」的佈景前，大家靠近一點，留下合照。","Everyone gathered a little closer for a photograph by the Christmas trees.","photos/v4-45.webp",false],["值得我們彼此好好道謝","A moment to say thank you","放下手上的工作，舉起手牌。這一次，換大家一起入鏡。","Duties set aside and signs held high, it was time for everyone to be in the picture.","photos/v4-46.webp",false]];
-const chapters=[["開放日前・準備之中","Getting ready"],["開放日前・聖誕想像","A little Christmas magic"],["開放日前・手牌試拍","Trying out the signs"],["開放日前・一句多謝","A word of thanks"],["開放日前・雨中綵排","Rehearsing in the rain"],["開放日前・最後的佈置","Finishing touches"],["一夜之間","Overnight"],["彩旗下的早晨","Under the bunting"],["弦樂與銅管","Strings and brass"],["師生同唱","Singing together"],["演奏與主持","Musicians and presenters"],["操場上的接力","One act follows another"],["候場與亮相","Ready to perform"],["鏡頭轉向台下","Among the audience"],["小小表演者","Little performers"],["台上與樹下","From stage to garden"],["球場上的默契","On the court"],["球場內外","Beyond the court"],["科技初體驗","Exploring technology"],["靜下來的一刻","A quiet moment"],["攤位的一天","Around the stalls"],["相聚的笑容","Happy reunions"],["我們的化地瑪","Our Fatima"]];
-const $=id=>document.getElementById(id),pages=[[0,1],[2,3],[4,5],[6,7],[8,9],[10,11],[12,13],[14,15],[16,17],[18,19],[20,21],[22,23],[24,25],[26,27],[28,29],[30,31],[32,33],[34,35],[36,37],[38,39],[40,41],[42,43],[44,45]],mobile=matchMedia('(max-width:720px)'),T=(a,b)=>en?b:a,N=x=>String(x).padStart(2,'0');
-let en=new URLSearchParams(location.search).get('lang')==='en',pos=0,mode='',zoom=0,timer=null,origin,swiped=0;
-const pageOf=x=>pages.findIndex(p=>p.includes(x)),groups=()=>mobile.matches?data.map((_,i)=>[i]):pages,idx=()=>mobile.matches?pos:pageOf(pos),title=i=>data[i][+en],desc=i=>data[i][2+(+en)],photo=i=>'<img alt="'+title(i)+'" src="'+data[i][4]+'">';
-function fig(i){return '<figure class="'+(data[i][5]?'portrait':'')+'"><button data-img="'+i+'" aria-label="'+T('放大','Enlarge')+' '+title(i)+'">'+photo(i)+'</button><figcaption>'+title(i)+'</figcaption><div class="desc">'+desc(i)+'</div></figure>'}
-function side(arr){let p=pageOf(arr[0]);return '<div class="page '+(arr.length>1?'double':'')+'"><div class="head"><b>'+N(p+1)+'</b>　/　'+chapters[p][+en]+'</div>'+arr.map(fig).join('')+'<div class="pageNo">—　'+arr.map(i=>N(i+1)).join(' · ')+'　—</div></div>'}
-function render(dir=0){
-let a=groups(),k=idx(),v=a[k],s=$('spread'),old=s.children[dir>0?1:0];document.querySelectorAll('.leaf').forEach(x=>x.remove());
-if(dir&&old&&!mobile.matches){let leaf=document.createElement('div');leaf.className='leaf '+(dir>0?'next':'prev');leaf.setAttribute('aria-hidden','true');leaf.style.pointerEvents='none';leaf.append(old);$('book').append(leaf);setTimeout(()=>leaf.remove(),590)}
-s.innerHTML=v.length==1?side(v):side(v.slice(0,-1))+side(v.slice(-1));
-$('count').textContent=N(k+1)+' / '+N(a.length);$('dots').innerHTML=a.map((_,i)=>'<button data-go="'+i+'" class="'+(i===k?'sel':'')+'" aria-label="'+T('第 '+(i+1)+' 頁','Page '+(i+1))+'"><i></i></button>').join('');
-$('prev').disabled=!k;$('next').disabled=k===a.length-1;$('prev').textContent=T('‹　上一頁','‹　Back');$('next').textContent=T('下一頁　›','Next　›');
-$('lang').textContent=T('English','繁體中文');document.documentElement.lang=T('zh-Hant','en-GB');$('title').textContent=T('相聚過後・精彩回眸','A Day to Remember');$('sub').textContent=T('化地瑪聖母女子學校　｜　開放日相簿','Our Lady of Fatima Girls’ School · Open Day');$('gridBtn').textContent=T('▦　全部相片','▦　All photos');$('guide').textContent=T('返回場刊','Back to guide');playLabel()}
+const data=[
+  ["彩旗下的樂隊","The band gathers","樂手在操場一角就位，抬頭便見「PEACE WITH YOU」。","The musicians gathered beneath a banner bearing the words “Peace with you”.","photos/v4-15.webp",false,552,310],
+  ["走廊上的相遇","Along the corridor","身後是熱鬧的操場，眼前是大大小小的笑臉。","Smiles of all ages, with the busy courtyard just behind.","photos/v4-16.webp",false,552,310],
+  ["金色的號角","Brass in the sunlight","小號一字排開，指尖在活塞上起落。","Fingers danced over the valves of a gleaming line of trumpets.","photos/v4-17.webp",false,1440,960],
+  ["弓弦之間","Bows and strings","琴架後，一把把琴弓朝着同一方向拉開。","Behind the music stands, the violinists drew their bows together.","photos/v4-18.webp",false,1440,960],
+  ["操場上的樂隊","Live in the courtyard","從結他到電子琴，樂手和歌手在操場上排成一列。","Guitars, keyboard and voices came together across the courtyard.","photos/v4-19.webp",false,1440,810],
+  ["一起唱的歌","Singing together","修女和同學並肩而站，唱到這一句，大家都笑了。","Sisters and pupils stood side by side, smiling as they sang.","photos/v4-20.webp",false,1440,960],
+  ["譜架後的笑容","Behind the music stands","樂器暫時放下，整支樂隊一起望向鏡頭。","Instruments lowered, the band looked up for a photograph.","photos/v4-21.webp",false,1440,810],
+  ["手稿與咪高峰","Scripts and microphones","手上還拿着講稿，大家已在校旗下排好隊，準備合照。","Scripts still in hand, the team lined up beside the school flag.","photos/v4-22.webp",false,1440,810],
+  ["兩個場地，一次交接","The next act takes shape","這邊的柔道表演還未完，那邊已有人搬起長凳，準備下一場。","While the judo display was still in full swing, helpers were moving benches for the next act.","photos/v4-23.webp",false,552,310],
+  ["藍墊上的身影","On the blue mats","彩旗在頭頂飄，觀眾的目光都落在藍墊中央。","Bunting fluttered overhead as all eyes turned to the centre of the mat.","photos/v4-24.webp",false,1024,768],
+  ["下一隊，準備好了","Waiting in the wings","遠處的表演仍在進行，近處的同學已排好隊，靜候上場。","At one end the show went on. At the other, the next group stood ready.","photos/v4-25.webp",true,310,552],
+  ["定格的一刻","Holding the pose","前排一字馬，後排展臂，一套武術動作在此刻定格。","Splits in front, arms outstretched behind. The whole group held the pose.","photos/v4-26.webp",false,1440,810],
+  ["台下的觀眾","In the audience","燈光下，小朋友排好了隊。台下，一部部手機也舉起來了。","As the children lined up under the lights, phones rose above the audience.","photos/v4-27.webp",false,552,310],
+  ["靠近一點","A little closer","大家都向鏡頭靠近一點，剛好把笑臉收進同一張相裏。","Everyone leant in just far enough to fit those smiles into one frame.","photos/v4-28.webp",false,552,311],
+  ["小手搖一搖","A little shake","前排的小手握着紅色沙槌，後排的裙襬隨舞步轉動。","Red shakers in little hands and a swirl of skirts just behind.","photos/v4-29.webp",false,552,310],
+  ["小天使登場","Little angels","台上一排小光環，台下一雙雙手舉起了手機。","A row of halos on stage, a sea of phones held high below.","photos/v4-30.webp",false,1440,960],
+  ["星光下的舞步","Dancing under the stars","銀色裙襬一轉，舞台中央的星星也亮了起來。","Silver skirts twirled in the light of a great star.","photos/v4-31.webp",false,1440,960],
+  ["樹下坐一會","A seat beneath the tree","花圃旁的一排座位，剛好讓四個人並肩坐下。","The edge of the planter made a seat for four, shoulder to shoulder.","photos/v4-32.webp",true,768,1024],
+  ["從看台望球場","From the sidelines","從高處看，兩邊球員的站位一清二楚。","From above, you could see both teams taking up their positions.","photos/v4-33.webp",false,552,310],
+  ["換個角度看比賽","At court level","走到球場邊，才看清球員屈膝、俯身，準備迎接下一球。","Down on the court, knees bent and players leaned forward, ready for the next ball.","photos/v4-34.webp",false,552,310],
+  ["師生籃球賽","Teachers take on pupils","球才剛傳出，紅藍兩隊已往籃底跑去。","As the ball changed hands, red and blue shirts raced towards the basket.","photos/v4-35.webp",false,1440,810],
+  ["我負責閃耀！","My turn to shine!","「老師教我發光，我負責閃耀！」攤位前的手牌，說出了大家的心聲。","‘My teacher showed me how to glow. Now it’s my turn to shine!’","photos/v4-36.webp",false,1440,811],
+  ["跟機械狗打招呼","Meet the robot dog","小朋友蹲下來，剛好跟機械狗一樣高。","The children crouched down to meet the robot dog at eye level.","photos/v4-37.webp",false,1440,960],
+  ["準備起飛","Ready for take-off","小小的飛行器停在藍桌上，先向鏡頭豎起拇指。","A little drone on the blue table and a thumbs-up before take-off.","photos/v4-38.webp",false,480,360],
+  ["第一筆","The first brushstroke","老師輕輕扶着小手，筆尖在格子裏落下一點墨。","A teacher steadied a small hand as the brush left a dot of ink on the paper.","photos/v4-39.webp",false,1440,963],
+  ["樓梯旁的合照","By the stairs","站回熟悉的樓梯旁，大家不約而同地比起了剪刀手。","By the familiar staircase, up went the V signs.","photos/v4-40.webp",false,1024,768],
+  ["攤位前的小休","A pause at the stall","桌上排滿了小食，趁大家都在，拍張合照。","With snacks laid out across the table, there was time for a quick photo.","photos/v4-41.webp",false,480,360],
+  ["攤位後的好拍檔","Thumbs up at the stall","隔着一排保溫桶和小食，大家一同豎起拇指。","Behind the snacks and hot drinks, the team gave a cheerful thumbs up.","photos/v4-42.webp",false,1440,810],
+  ["在隊伍中找到你","There you are","在人群裏彎下身，和身旁的孩子一起望向鏡頭。","A moment in the crowd to lean in beside a pupil and look towards the camera.","photos/v4-43.webp",true,310,552],
+  ["幸福就在化地瑪","Happiness at Fatima","五個笑容，一塊手牌，還有一排熟悉的天藍色外套。","Five smiles, one sign and a familiar row of sky-blue jackets.","photos/v4-44.webp",false,1440,810],
+  ["聖誕樹旁留影","By the Christmas trees","在「喜迎聖誕・相聚校園」的佈景前，大家靠近一點，留下合照。","Everyone gathered a little closer for a photograph by the Christmas trees.","photos/v4-45.webp",false,1440,810],
+  ["值得我們彼此好好道謝","A moment to say thank you","放下手上的工作，舉起手牌。這一次，換大家一起入鏡。","Duties set aside and signs held high, it was time for everyone to be in the picture.","photos/v4-46.webp",false,1086,724],
+  ["從樓上望下去","A view from above","開放日當天，操場滿是人。直到散場，一滴雨也沒下。","Not a drop of rain fell throughout Open Day. The courtyard and corridors filled with people.","photos/v4-14.webp",false,540,317],
+  ["開放日前一晚","The night before","雨水映着走廊的燈光。彩旗下的操場，靜靜等着明天。","The lights along the corridors shimmered on the wet court. Under the bunting, all was quiet.","photos/v4-13.webp",false,1344,756],
+  ["校門外的邀請","An invitation at the gate","開放日海報已貼在街角，轉個彎就看得見。","Just around the corner, an Open Day poster greeted passers-by.","photos/v4-1.webp",false,1280,960],
+  ["來來回回的身影","Across the courtyard","穿着紅衣和藍衣的伙伴，來回搬運佈置場地的物資。","In red and blue shirts, helpers carried supplies across the courtyard.","photos/v4-2.webp",false,1280,812],
+  ["繫上圍裙","Aprons on","開放日前一天，大家圍在工作枱旁，動手準備小食。","The day before Open Day, everyone gathered round the worktop to prepare treats to share.","photos/kitchen-1.webp",false,1536,1152],
+  ["一份一份的心意","One tray at a time","有人拌勻材料，有人把小食壓平，還有人在水槽邊清洗用具。","As one pair of hands stirred and another pressed the mixture flat, a third was busy at the sink.","photos/kitchen-2.webp",false,1536,1152],
+  ["手牌搶先亮相","A first look at the signs","一人挑一塊，四個人剛好拼成一排。","Four people, four favourite signs, all lined up for the camera.","photos/v4-3.webp",false,1440,810],
+  ["假如校園下起雪","If it snowed at Fatima","紅綠毛衣、聖誕帽，再添一場想像中的雪。","Red and green jumpers, Santa hats and a little imaginary snow.","photos/v4-4.webp",true,886,886],
+  ["猜猜是誰？","Who’s hiding here?","兩塊手牌舉得剛剛好，把兩張臉都遮住了。","Two signs held at just the right height to hide both faces.","photos/v4-5.webp",false,1440,810],
+  ["藏不住的笑容","All smiles","手牌放低一點，終於看見兩張笑臉。","Down came the signs, and out came two broad smiles.","photos/v4-6.webp",false,1440,810],
+  ["馬槽前的合照","By the Nativity scene","金星下的馬槽佈置好了，大家也走到鏡頭前。","With the manger in place beneath the golden star, the team gathered for a photo.","photos/v4-7.webp",false,1440,810],
+  ["多謝老師","Thank you, teacher","「多謝老師，當年無放棄我。」讀着手牌，兩人相視而笑。","‘Thank you for never giving up on me.’ The two exchanged a smile.","photos/v4-8.webp",true,886,886],
+  ["隔着欄杆看綵排","Rehearsal from above","從樓上望下去，雨傘和雨衣聚在旗杆旁。","Seen from the balcony, umbrellas and raincoats clustered around the flagpoles.","photos/v4-9.webp",false,1024,768],
+  ["在雨中踏步","Marching in the rain","雨點落在肩上，升旗隊員高舉旗幟，踏着同一步伐向前。","Rain fell on their shoulders as the flag bearers marched in step, flags held high.","photos/v4-10.webp",false,1344,756],
+  ["操場上的倒影","Reflections on the court","藍色、粉紫色的雨衣，連同高舉的旗幟，都倒映在水裏。","Blue and lilac raincoats and the flags above them were mirrored in the puddles.","photos/v4-11.webp",false,1440,773],
+  ["八個字，四張笑臉","Four smiles under the sign","「喜迎聖誕・相聚校園」掛好了。開放日前，先在這裏拍一張。","The Christmas greeting was up. Time to try out the photo spot before the gates opened.","photos/v4-12.webp",false,1440,810]
+];
+const chapters=[
+  ["彩旗下的早晨","Under the bunting"],
+  ["弦樂與銅管","Strings and brass"],
+  ["師生同唱","Singing together"],
+  ["演奏與主持","Musicians and presenters"],
+  ["操場上的接力","One act follows another"],
+  ["候場與亮相","Ready to perform"],
+  ["鏡頭轉向台下","Among the audience"],
+  ["小小表演者","Little performers"],
+  ["台上與樹下","From stage to garden"],
+  ["球場上的默契","On the court"],
+  ["球場內外","Beyond the court"],
+  ["科技初體驗","Exploring technology"],
+  ["靜下來的一刻","A quiet moment"],
+  ["攤位的一天","Around the stalls"],
+  ["相聚的笑容","Happy reunions"],
+  ["我們的化地瑪","Our Fatima"],
+  ["同一個操場，兩個時刻","The same courtyard, hours apart"],
+  ["開放日前夕・準備之中","Getting ready"],
+  ["開放日前夕・廚房裏的準備","Getting ready in the kitchen"],
+  ["開放日前夕・聖誕想像","A little Christmas magic"],
+  ["開放日前夕・手牌試拍","Trying out the signs"],
+  ["開放日前夕・一句多謝","A word of thanks"],
+  ["開放日前夕・雨中綵排","Rehearsing in the rain"],
+  ["開放日前夕・最後的佈置","Finishing touches"]
+];
+const $=id=>document.getElementById(id);
+const mobile=matchMedia('(max-width:720px), (max-width:1024px) and (max-height:500px) and (orientation:landscape)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const embedded=parent!==window;
+const prepStart=data.findIndex(row=>row[4]==='photos/v4-13.webp');
+let en=new URLSearchParams(location.search).get('lang')==='en';
+let covered=true,pos=0,mode='',zoom=0,timer=null,origin,swiped=0;
+const T=(a,b)=>en?b:a, N=x=>String(x).padStart(2,'0');
+const title=i=>data[i][+en],desc=i=>data[i][2+(+en)];
+const photo=(i,lazy=false)=>'<img '+(lazy?'loading="lazy" ':'')+'width="'+data[i][6]+'" height="'+data[i][7]+'" alt="'+title(i)+'" src="'+data[i][4]+'">';
+const perPage=()=>mobile.matches?1:2, index=()=>Math.floor(pos/perPage()), total=()=>Math.ceil(data.length/perPage());
 function playLabel(){$('play').textContent=timer?T('Ⅱ　暫停','Ⅱ　Pause'):T('▷　自動翻頁','▷　Slideshow')}
 function stop(){clearInterval(timer);timer=null;playLabel()}
-function go(k){let a=groups();if(k<0||k>=a.length)return;let d=k-idx();pos=a[k][0];render(d)}
-function shift(d){stop();if(mode==='zoom')show('zoom',(zoom+d+data.length)%data.length);else if(!mode)go(idx()+d)}
-function show(m,i){stop();if(!mode)origin=document.activeElement;mode=m;$('modal').hidden=false;document.body.style.overflow='hidden';$('closeBtn').setAttribute('aria-label',T('關閉','Close'));$('label').textContent=m==='grid'?T('全部相片','All photographs')+' · '+data.length:N(i+1)+' / '+N(data.length);
-if(m==='grid')$('content').innerHTML='<div class="grid">'+data.map((_,j)=>'<button data-img="'+j+'">'+photo(j)+N(j+1)+'　'+title(j)+'</button>').join('')+'</div>';
-else{zoom=i;$('content').innerHTML='<div class="zoom">'+photo(i)+'<b class="serif">'+title(i)+'</b><p>'+desc(i)+'</p><button class="small" data-step="-1">'+T('‹ 上一張','‹ Previous')+'</button><button class="small" data-step="1">'+T('下一張 ›','Next ›')+'</button></div>'}
-$('modal').scrollTop=0;$('closeBtn').focus()}
-function hide(){if(mode==='zoom')pos=zoom;mode='';$('modal').hidden=true;$('content').innerHTML='';document.body.style.overflow='';render();if(origin&&origin.isConnected)origin.focus();else $('gridBtn').focus({preventScroll:true})}
-$('lang').onclick=()=>{en=!en;render()};$('gridBtn').onclick=()=>show('grid');$('closeBtn').onclick=hide;$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
-$('play').onclick=()=>{if(timer)return stop();if(idx()===groups().length-1)go(0);timer=setInterval(()=>{go(idx()+1);if(idx()===groups().length-1)stop()},5500);playLabel()}
-document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let x=b.dataset;if(x.img!=null&&Date.now()-swiped>320)show('zoom',+x.img);if(x.go!=null){stop();go(+x.go)}if(x.step)shift(+x.step)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode)hide();if(e.key==='ArrowRight')shift(1);if(e.key==='ArrowLeft')shift(-1);if(mode&&e.key==='Tab'){let list=[...$('modal').querySelectorAll('button')];let j=list.indexOf(document.activeElement);e.preventDefault();list[(j+list.length+(e.shiftKey?-1:1))%list.length].focus()}})
-for(let el of [$('book'),$('modal')]){let start;el.addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true});el.addEventListener('touchend',e=>{if(!start||mode==='grid')return;let t=e.changedTouches[0],x=t.clientX-start.clientX,y=t.clientY-start.clientY;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.5){swiped=Date.now();shift(x<0?1:-1)}start=null},{passive:true})}
-if(parent!==window){$('guide').onclick=e=>{e.preventDefault();parent.postMessage('close-fatima-album',location.origin)};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mode){e.stopImmediatePropagation();$('guide').click()}},true)}
-mobile.addListener(()=>render());document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});render()
-</script></html>
+function localise(){
+  document.documentElement.lang=T('zh-Hant','en-GB');
+  $('lang').textContent=T('English','繁體中文');
+  $('coverTitle').textContent=T('精彩回眸','A Day to Remember');
+  $('coverSchool').textContent=T('化地瑪聖母女子學校　開放日相簿','Our Lady of Fatima Girls’ School · Open Day');
+  $('coverPhoto').alt=T('彩旗下的操場，師生和來賓聚首一堂','Teachers, pupils and guests in the courtyard beneath the bunting');
+  $('openText').textContent=T('翻開相簿','Open album');
+  $('toCover').textContent=T('返回封面','Album cover');
+  $('title').textContent=T('相聚過後・精彩回眸','A Day to Remember');
+  document.title=$('title').textContent+' | Fatima Open Day 2026';
+  $('sub').textContent=T('化地瑪聖母女子學校　｜　開放日相簿','Our Lady of Fatima Girls’ School · Open Day');
+  $('gridBtn').textContent=T('▦　全部相片','▦　All photos');
+  $('guide').textContent=T('返回場刊','Back to guide');
+  playLabel();
+}
+function side(i){
+  const p=Math.floor(i/2);
+  return '<div class="page"><div class="head"><b>'+N(p+1)+'</b>　/　'+chapters[p][+en]+'</div>'+
+    '<figure style="--ratio:'+(data[i][6]/data[i][7])+'" class="'+(data[i][5]?'portrait':'')+'"><button data-img="'+i+'" aria-label="'+T('放大','Enlarge')+' '+title(i)+'">'+
+    photo(i)+'</button><figcaption>'+title(i)+'</figcaption><div class="desc">'+desc(i)+'</div></figure>'+
+    '<div class="pageNo">—　'+N(i+1)+'　—</div></div>';
+}
+function render(dir=0){
+  if(covered)return;
+  const k=index(),n=total(),start=k*perPage(),s=$('spread'),old=s.children[dir>0?1:0];
+  document.querySelectorAll('.leaf').forEach(x=>x.remove());
+  if(dir&&old&&!mobile.matches&&!reduced.matches){
+    const leaf=document.createElement('div');
+    leaf.className='leaf '+(dir>0?'next':'prev');
+    leaf.setAttribute('aria-hidden','true');leaf.inert=true;leaf.style.pointerEvents='none';
+    leaf.append(old);$('book').append(leaf);setTimeout(()=>leaf.remove(),590);
+  }
+  s.innerHTML=side(start)+(!mobile.matches&&start+1<data.length?side(start+1):'');
+  $('count').textContent=N(k+1)+' / '+N(n);
+  $('dots').innerHTML=mobile.matches?'':Array.from({length:n},(_,i)=>
+    '<button data-go="'+i+'" '+(i===k?'class="sel" aria-current="page"':'')+' aria-label="'+
+    T('第 '+(i+1)+' 頁','Page '+(i+1))+' · '+chapters[i][+en]+'"><i></i></button>').join('');
+  $('prev').textContent=k?T('‹　上一頁','‹　Back'):T('‹　封面','‹　Cover');
+  $('next').textContent=k===n-1?T('返回封面　›','Cover　›'):T('下一頁　›','Next　›');
+}
+function setCover(value,at=0){
+  stop();
+  covered=value;pos=value?0:at;
+  document.body.classList.toggle('covered',value);
+  $('reader').hidden=value;$('frontispiece').hidden=!value;
+  if(value)$('spread').replaceChildren();else render();
+  window.scrollTo(0,0);
+  const target=value?$('openBook'):$('spread');
+  target.focus({preventScroll:true});
+  if(!reduced.matches&&target.animate){
+    (value?target:$('book')).animate([
+      {opacity:0,transform:value?'scale(1.035)':'perspective(1200px) rotateX(5deg) scale(.93)'},
+      {opacity:1,transform:'none'}
+    ],{duration:480,easing:'cubic-bezier(.2,.7,.25,1)'});
+  }
+}
+function go(k){
+  if(k<0||k>=total())return;
+  const d=k-index();pos=k*perPage();render(d);
+}
+function shift(d){
+  stop();
+  if(mode==='zoom')show('zoom',(zoom+d+data.length)%data.length);
+  else if(mode)return;
+  else if(covered){if(d>0)setCover(false)}
+  else if(index()+d<0||index()+d>=total())setCover(true);
+  else go(index()+d);
+}
+function show(m,i){
+  stop();if(!mode)origin=document.activeElement;mode=m;
+  $('modal').hidden=false;document.body.style.overflow='hidden';
+  $('closeBtn').setAttribute('aria-label',T('關閉','Close'));
+  $('label').textContent=m==='grid'?T('全部相片','All photographs')+' · '+data.length:N(i+1)+' / '+N(data.length);
+  if(m==='grid'){
+    $('content').innerHTML='<div class="grid">'+data.map((_,j)=>{
+      const group=j===0?T('開放日當天','Open Day'):j===prepStart?T('開放日前夕','The day before'):'';
+      const date=j===0?'19 DEC':'18 DEC';
+      return (group?'<h2><span>'+date+'</span>　'+group+'</h2>':'')+
+        '<button data-img="'+j+'">'+photo(j,true)+N(j+1)+'　'+title(j)+'</button>';
+    }).join('')+'</div>';
+  }else{
+    zoom=i;$('content').innerHTML='<div class="zoom">'+photo(i)+'<b class="serif">'+title(i)+'</b><p>'+desc(i)+
+    '</p><button class="small" data-step="-1">'+T('‹ 上一張','‹ Previous')+'</button><button class="small" data-step="1">'+T('下一張 ›','Next ›')+'</button></div>';
+  }
+  $('modal').scrollTop=0;$('closeBtn').focus({preventScroll:true});
+}
+function hide(){
+  const selected=mode==='zoom';mode='';$('modal').hidden=true;$('content').replaceChildren();document.body.style.overflow='';
+  if(selected&&covered){setCover(false,zoom);return}
+  if(selected){pos=zoom;render()}
+  const focus=origin&&origin.isConnected?origin:$('spread').querySelector('[data-img="'+pos+'"]')||$('gridBtn');
+  focus.focus({preventScroll:true});
+}
+$('openBook').onclick=()=>{if(covered)setCover(false)};
+$('toCover').onclick=()=>setCover(true);
+$('lang').onclick=()=>{en=!en;localise();render()};
+$('gridBtn').onclick=()=>show('grid');$('closeBtn').onclick=hide;
+$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
+$('play').onclick=()=>{
+  if(timer)return stop();
+  if(index()===total()-1)go(0);
+  timer=setInterval(()=>{go(index()+1);if(index()===total()-1)stop()},5500);playLabel();
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const x=b.dataset;
+  if(x.img!=null&&Date.now()-swiped>320)show('zoom',+x.img);
+  if(x.go!=null){stop();go(+x.go);$('dots').querySelector('.sel')?.focus({preventScroll:true})}
+  if(x.step)shift(+x.step);
+});
+if(embedded)$('guide').onclick=e=>{e.preventDefault();parent.postMessage('close-fatima-album',location.origin)};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(mode){e.preventDefault();hide()}
+    else if(embedded){e.preventDefault();$('guide').click()}
+    else if(!covered)setCover(true);
+    return;
+  }
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();shift(e.key==='ArrowRight'?1:-1)}
+  if(mode&&e.key==='Tab'){
+    const list=[...$('modal').querySelectorAll('button')],j=list.indexOf(document.activeElement);
+    e.preventDefault();list[(j+list.length+(e.shiftKey?-1:1))%list.length].focus();
+  }
+});
+for(const el of [$('openBook'),$('book'),$('modal')]){
+  let start;
+  el.addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true});
+  el.addEventListener('touchcancel',()=>start=null,{passive:true});
+  el.addEventListener('touchend',e=>{
+    if(!start||mode==='grid')return;
+    const t=e.changedTouches[0],x=t.clientX-start.clientX,y=t.clientY-start.clientY;
+    if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.5){swiped=Date.now();shift(x<0?1:-1)}
+    start=null;
+  },{passive:true});
+}
+mobile.addEventListener('change',()=>render());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+localise();
+
+</script></body></html>
